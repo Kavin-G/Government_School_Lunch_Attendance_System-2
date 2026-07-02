@@ -6,7 +6,7 @@ from datetime import date, datetime
 from tn_holidays import get_holidays
 from excel_export import export_to_excel
 from translations import TEXT, MONTHS, DAYS
-
+from pdf_export import export_to_pdf
 # ---------------------------------------------------
 # Page Configuration
 # ---------------------------------------------------
@@ -318,21 +318,75 @@ with col3:
 
 st.subheader(t["export"])
 
-excel_data = export_to_excel(
-    school_name=school_name,
-    year=year,
-    month=MONTHS[language][month],
-    total_working_days=total_working_days,
-    attendance_df=display_df,
-    language=language
+export_type = st.radio(
+
+    "வடிவத்தை தேர்வு செய்க" if language=="தமிழ்" else "Select Format",
+
+    ["Excel", "PDF"],
+
+    horizontal=True
+
 )
 
-st.download_button(
-    label=t["download"],
-    data=excel_data,
-    file_name=f"{school_name}_{calendar.month_name[month]}_{year}.xlsx",
-    mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
-)
+if export_type == "Excel":
+
+    excel_data = export_to_excel(
+
+        school_name=school_name,
+
+        year=year,
+
+        month=MONTHS[language][month],
+
+        total_working_days=total_working_days,
+
+        attendance_df=display_df,
+
+        language=language
+
+    )
+
+    st.download_button(
+
+        "📥 Excel பதிவிறக்கு" if language=="தமிழ்" else "📥 Download Excel",
+
+        excel_data,
+
+        file_name=f"{school_name}_{MONTHS[language][month]}_{year}.xlsx",
+
+        mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+
+    )
+
+else:
+
+    pdf_data = export_to_pdf(
+
+        school_name=school_name,
+
+        year=year,
+
+        month=MONTHS[language][month],
+
+        total_working_days=total_working_days,
+
+        attendance_df=display_df,
+
+        language=language
+
+    )
+
+    st.download_button(
+
+        "📄 PDF பதிவிறக்கு" if language=="தமிழ்" else "📄 Download PDF",
+
+        pdf_data,
+
+        file_name=f"{school_name}_{MONTHS[language][month]}_{year}.pdf",
+
+        mime="application/pdf"
+
+    )
 
 # ---------------------------------------------------
 # Footer
