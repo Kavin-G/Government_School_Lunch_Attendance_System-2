@@ -1,5 +1,4 @@
 from io import BytesIO
-from turtle import width
 from openpyxl import Workbook
 from openpyxl.styles import Font, PatternFill, Border, Side, Alignment
 from openpyxl.utils import get_column_letter
