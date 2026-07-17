@@ -138,29 +138,6 @@ The exported PDF report includes:
 - GitHub
 
 ---
-
-# 📷 Screenshots
-
-Add screenshots of your application here.
-
-### English Version
-
-*(Add Screenshot)*
-
-### Tamil Version
-
-*(Add Screenshot)*
-
-### Excel Report
-
-*(Add Screenshot)*
-
-### PDF Report
-
-*(Add Screenshot)*
-
----
-
 # 🚀 Future Enhancements
 
 - SQLite Database Integration
